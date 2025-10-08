@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid official fan page - Home page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header--blue">
+        <div class="container">
+            <img src="img/logo.png" alt="Real Madrid Logo" class="site-logo">
+            <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menu">☰</button>
+            <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
+            <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Players</a></li>
+                <li><a href="#about">About us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="container-grid">
+                <div class="content">
+                    <section id="home">
+                        <h1>Bem-vindo à Real Madrid page</h1>
+                        <img src="img/banner.jpg" alt="Banner Real Madrid" class="banner">
+                    </section>
+
+                    <section id="products">
+                        <h2>Destaques:</h2>
+                        <div class="products">
+                            <div class="product">
+                                <p>Vini JR</p>
+                                <img src="img/card1.png" alt="Produto 1">
+                            </div>
+                            <div class="product">
+                                <p>K. Mbappé</p>
+                                <img src="img/card2.png" alt="Produto 2">
+                            </div>
+                            <div class="product">
+                                <p>J. Bellingham</p>
+                                <img src="img/card3.png" alt="Produto 3">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="about">
+                        <h2>Sobre nós:</h2>
+                        <p>Somos um blog dedicada a oferecer os melhores dados oficiais do Real Madrid</p>
+                    </section>
+                </div>
+
+                <aside>
+                    <section id="contact" class="widget">
+                        <h2>Contato</h2>
+                        <p>Entre em contato conosco através do email: contato@realmadridpage.com</p>
+                    </section>
+
+                    <div class="widget">
+                        <h3>Sobre o autor</h3>
+                        <p>"Sou torcedor e fã do time Real Madrid e quis homenageá-los com essa página" disse Guilherme Moreira, criador do site.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> Real Madrid Fan Page — Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
+<script>
+// Toggle simples para menu móvel, tema e ano no footer
+document.addEventListener('DOMContentLoaded', function(){
+    // menu móvel
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('header .container nav ul');
+    btn && btn.addEventListener('click', function(){
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        nav.style.display = expanded ? '' : 'flex';
+        nav.style.flexDirection = expanded ? '' : 'column';
+        nav.style.gap = expanded ? '' : '8px';
+    });
+
+    // tema (claro/escuro)
+    const themeBtn = document.querySelector('.theme-toggle');
+    const root = document.documentElement;
+    const storageKey = 'theme';
+
+    function applyTheme(theme){
+        if(theme === 'dark'){
+            root.setAttribute('data-theme','dark');
+            if(themeBtn) themeBtn.textContent = '☀️';
+        } else {
+            root.removeAttribute('data-theme');
+            if(themeBtn) themeBtn.textContent = '🌙';
+        }
+    }
+
+    // carregar preferência (localStorage > preferência do sistema > claro)
+    const saved = localStorage.getItem(storageKey);
+    if(saved){
+        applyTheme(saved);
+    } else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+        applyTheme('dark');
+    } else {
+        applyTheme('light');
+    }
+
+    themeBtn && themeBtn.addEventListener('click', function(){
+        const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(storageKey, next);
+    });
+
+    // ano atual no footer
+    const yearEl = document.getElementById('year');
+    if(yearEl) yearEl.textContent = new Date().getFullYear();
+});
+</script>

@@ -1,0 +1,208 @@
+/* Reset simples */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root{
+  --blue:#0a58ca;
+  --dark:#0b0b0d;
+  --muted:#6b7280;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --max-width:1100px;
+  --radius:10px;
+}
+
+/* Tema escuro via data-theme="dark" no elemento <html> */
+:root[data-theme='dark']{
+  --blue:#3aa0ff;
+  --dark:#e6eefb;
+  --muted:#b4c2d6;
+  --bg:#0b1220;
+  --card:#0f1724;
+}
+
+/* transições suaves para troca de tema */
+*{transition:background-color 220ms ease, color 220ms ease, border-color 220ms ease}
+
+body{
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:var(--dark);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  width:90%;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* Header estilo blog */
+.header--blue{
+  background: linear-gradient(90deg,var(--blue), #1746b6);
+  color:#fff;
+  padding:18px 0;
+  box-shadow: 0 6px 18px rgba(10,88,202,0.15);
+}
+.header--blue .container{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.header--blue img{
+  width:60px;
+  height:60px;
+  object-fit:contain;
+  border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  padding:6px;
+}
+.header--blue nav ul{
+  list-style:none;
+  display:flex;
+  gap:16px;
+  margin-left:auto;
+}
+.header--blue a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.95rem;
+  padding:8px 10px;
+  border-radius:6px;
+}
+.header--blue a:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* Grid principal (conteúdo + sidebar) */
+.container-grid{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:32px;
+  margin:32px 0 80px;
+}
+
+.content{
+  background:transparent;
+}
+
+/* Banner */
+.banner{
+  width:100%;
+  height:auto; /* manter a imagem inteira */
+  max-height:420px; /* limita a altura visual em telas grandes */
+  object-fit:contain; /* não cortar */
+  display:block;
+  border-radius:var(--radius);
+  box-shadow: 0 8px 20px rgba(16,24,40,0.08);
+  margin:12px 0 24px;
+}
+
+h1{font-size:2rem; margin-top:6px}
+h2{font-size:1.25rem; color:var(--dark); margin:18px 0}
+
+/* Produtos estilo cards */
+.products{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.product{
+  background:var(--card);
+  width:calc(33.333% - 10.666px);
+  padding:12px;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(11,11,13,0.06);
+  text-align:center;
+}
+.product p{
+  font-weight:700;
+  margin-bottom:8px;
+}
+.product img{
+  width:100%;
+  height:140px;
+  object-fit:contain;
+}
+
+/* animação sutil nos cards */
+.product{
+  transition:transform 200ms ease, box-shadow 200ms ease;
+}
+.product:hover{transform:translateY(-6px); box-shadow: 0 14px 30px rgba(11,11,13,0.12);}
+
+/* Botão menu móvel */
+.menu-toggle{
+  background:transparent;
+  color:#fff;
+  border:0;
+  font-size:1.25rem;
+  display:none;
+  cursor:pointer;
+}
+
+/* Footer */
+footer{
+  margin-top:24px;
+  padding:18px 0;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* Acessibilidade: foco visível */
+a:focus, .menu-toggle:focus, .product:focus{
+  outline:3px solid rgba(10,88,202,0.18);
+  outline-offset:3px;
+}
+
+/* Sobre e parágrafos */
+section p{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+/* Sidebar widgets */
+aside .widget{
+  background:var(--card);
+  padding:16px;
+  border-radius:10px;
+  box-shadow: 0 8px 20px rgba(16,24,40,0.04);
+  margin-bottom:18px;
+}
+aside .widget h2, aside .widget h3{
+  margin-bottom:8px;
+}
+
+/* Pequenos detalhes de links e listas */
+nav ul li{list-style:none}
+footer{opacity:0.8; font-size:0.9rem; color:var(--muted);}
+
+/* Responsividade */
+@media (max-width:900px){
+  .container-grid{grid-template-columns:1fr;}
+  .product{width:calc(50% - 8px)}
+  .header--blue .container{flex-wrap:wrap}
+  .header--blue nav{width:100%}
+  .header--blue nav ul{justify-content:center}
+  .menu-toggle{display:inline-block}
+  .header--blue nav ul{display:none} /* inicia escondido no mobile, script mostra */
+}
+
+@media (max-width:520px){
+  .product{width:100%}
+  .banner{height:180px}
+  h1{font-size:1.5rem}
+}
+
+/* Pequeno estilo para destaque dos títulos */
+section[id] {
+  margin-bottom:18px;
+}
+
+/* Melhora visual dos links no conteúdo */
+a{color:var(--blue)}
